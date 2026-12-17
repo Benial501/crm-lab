@@ -21,8 +21,8 @@ export function Home() {
   useMeta({
     title: 'CRM LAB — Sviluppo di siti web, e-commerce e sistemi digitali',
     description:
-      'Studio di sviluppo digitale indipendente: siti web, e-commerce, automazioni AI e gestionali su misura. Tre concept dimostrativi navigabili.',
-    canonical: 'https://crmlab.it/',
+      'Studio di sviluppo digitale indipendente: siti web, e-commerce, automazioni AI e gestionali su misura. Quattro concept dimostrativi navigabili.',
+    canonical: 'https://www.crm-lab.it/',
   })
 
   // Ancora richiesta da un'altra pagina: la applichiamo dopo il primo render.
