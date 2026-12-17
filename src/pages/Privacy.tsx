@@ -22,7 +22,7 @@ export function Privacy() {
     title: 'Informativa privacy — CRM LAB',
     description:
       'Quali dati raccoglie questo sito, perché, per quanto tempo e come esercitare i propri diritti.',
-    canonical: 'https://crmlab.it/privacy',
+    canonical: 'https://www.crm-lab.it/privacy',
   })
 
   return (

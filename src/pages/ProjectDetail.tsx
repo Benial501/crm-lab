@@ -18,7 +18,7 @@ export function ProjectDetail() {
       ? `${project.brand} — ${project.title} | CRM LAB`
       : 'Progetto non trovato — CRM LAB',
     description: project?.blurb ?? 'Il progetto cercato non esiste.',
-    canonical: project ? `https://crmlab.it/progetti/${project.slug}` : undefined,
+    canonical: project ? `https://www.crm-lab.it/progetti/${project.slug}` : undefined,
   })
 
   if (!project) return <Navigate to="/404" replace />
