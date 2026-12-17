@@ -14,6 +14,8 @@ export type PriceItem = {
   id: string
   title: string
   description: string
+  /** Per chi è pensata la voce. */
+  audience: string
   /** Che cosa è compreso nel prezzo di partenza. */
   includes: string[]
   /** Che cosa resta fuori, e va concordato a parte. */
@@ -52,6 +54,7 @@ export const priceGroups: PriceGroup[] = [
         title: 'Landing page',
         description:
           'Una pagina singola per presentare un servizio, un’offerta o un evento.',
+        audience: 'Per chi deve presentare un servizio, un’offerta o un evento con una sola pagina mirata.',
         includes: [
           'Una pagina, una lingua, fino a cinque sezioni',
           'Impostazione grafica coerente con l’attività',
@@ -75,6 +78,7 @@ export const priceGroups: PriceGroup[] = [
         title: 'Sito aziendale',
         description:
           'Il sito dell’attività: chi sei, cosa fai e come ti si raggiunge.',
+        audience: 'Per attività e professionisti che devono spiegare servizi, metodo e contatti in modo credibile.',
         includes: [
           'Fino a quattro pagine, una lingua',
           'Presentazione dell’attività, servizi e contatti',
@@ -98,6 +102,7 @@ export const priceGroups: PriceGroup[] = [
         title: 'Sito con contenuti aggiornabili',
         description:
           'Il sito aziendale, più un tipo di contenuto che aggiorni tu: per esempio articoli oppure progetti.',
+        audience: 'Per chi pubblica regolarmente un tipo di contenuto e vuole gestirlo in autonomia.',
         includes: [
           'Tutto il perimetro del sito aziendale',
           'Gestione di un tipo di contenuto concordato (articoli oppure progetti)',
@@ -124,6 +129,7 @@ export const priceGroups: PriceGroup[] = [
         title: 'Negozio online',
         description:
           'Il prezzo si definisce dopo aver guardato il catalogo e il modo in cui vendi.',
+        audience: 'Per negozi e brand che vogliono vendere online con catalogo e ordini sotto controllo.',
         includes: [],
         dependsOn: [
           'Numero e tipologia dei prodotti',
@@ -150,6 +156,7 @@ export const priceGroups: PriceGroup[] = [
         title: 'Automazione semplice',
         description:
           'Esempio: una richiesta ricevuta viene registrata in un foglio, senza ricopiarla a mano.',
+        audience: 'Per chi perde tempo in un passaggio manuale ripetuto tra due strumenti compatibili.',
         includes: [
           'Un flusso circoscritto',
           'Collegamento tra massimo due servizi compatibili',
@@ -178,6 +185,7 @@ export const priceGroups: PriceGroup[] = [
         title: 'Applicazioni, dashboard e gestionali',
         description:
           'Strumenti interni costruiti sui dati e sui flussi che hai già.',
+        audience: 'Per attività in cui fogli, email e strumenti generici non bastano più.',
         includes: [],
         dependsOn: [
           'Flussi di lavoro da coprire',

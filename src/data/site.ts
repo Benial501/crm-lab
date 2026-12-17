@@ -15,7 +15,7 @@ export type Channel = {
    *
    *  whatsapp  → numero in formato internazionale, solo cifre: '393401234567',
    *              oppure il link completo (https://…) del messaggio WhatsApp
-   *  email     → indirizzo: 'ciao@crmlab.it'
+   *  email     → indirizzo: 'support@crm-lab.it'
    *  instagram → nome utente senza chiocciola: 'crmlab'
    *  tiktok    → nome utente senza chiocciola: 'crmlab'
    */
@@ -73,9 +73,9 @@ export const channels: Channel[] = [
 
 export const site = {
   name: 'CRM LAB',
-  tagline: 'Sviluppo digitale su misura.',
+  tagline: 'Soluzioni digitali progettate intorno al tuo business.',
   description:
-    'Studio di sviluppo digitale indipendente: siti web, e-commerce, automazioni AI e gestionali costruiti sulle esigenze dell’azienda.',
+    'CRM LAB è lo studio digitale indipendente di Christian Maiolo: siti web, e-commerce, automazioni AI e sistemi su misura per attività e professionisti.',
 
   /** Telefono fisso, se diverso dal numero WhatsApp. Lasciare null finché non c'è. */
   phone: null as string | null,
@@ -134,8 +134,28 @@ export const legal = {
 export const navigation = [
   { label: 'Servizi', href: '/#servizi' },
   { label: 'Progetti', href: '/#progetti' },
-  { label: 'Prezzi', href: '/#prezzi' },
-  { label: 'Metodo', href: '/#metodo' },
-  { label: 'Studio', href: '/#studio' },
+  { label: 'Chi sono', href: '/#chi-sono' },
   { label: 'Contatti', href: '/#contatti' },
 ] as const
+
+/** Pagine servizio indicizzabili, collegate da home, footer e schede progetto. */
+export const serviceLinks = [
+  { label: 'Siti web professionali', shortLabel: 'Siti web', href: '/servizi/siti-web/' },
+  { label: 'E-commerce', shortLabel: 'E-commerce', href: '/servizi/e-commerce/' },
+  { label: 'Automazioni AI', shortLabel: 'Automazioni AI', href: '/servizi/automazioni-ai/' },
+  { label: 'Sistemi digitali su misura', shortLabel: 'Sistemi su misura', href: '/servizi/sistemi-su-misura/' },
+  { label: 'Manutenzione e assistenza', shortLabel: 'Manutenzione', href: '/servizi/manutenzione/' },
+] as const
+
+/**
+ * Area servita dichiarata nel brief. Non è una sede: serve a descrivere
+ * dove lo studio segue attività anche con confronti diretti, senza
+ * inventare indirizzo, ufficio o copertura non verificata.
+ */
+export const areaServed = ['Firenze', 'Signa', 'Lastra a Signa', 'Prato', 'Empoli'] as const
+
+export const founder = {
+  name: 'Christian Maiolo',
+  role: 'Fondatore e referente diretto di CRM LAB',
+  personalSite: 'https://christianmaiolo.it',
+} as const

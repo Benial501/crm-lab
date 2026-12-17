@@ -5,13 +5,22 @@ import { Channels } from '../components/Channels'
 import { configuredChannels, legal, site } from '../data/site'
 import { pricing } from '../data/pricing'
 import { services } from '../data/services'
+import { trackEvent } from '../lib/analytics'
 import './Contact.css'
 
 type Status = 'idle' | 'sending' | 'sent' | 'error' | 'unconfigured'
-type Fields = { name: string; email: string; topic: string; message: string }
+type Fields = { name: string; email: string; topic: string; budget: string; message: string }
 type Errors = Partial<Record<keyof Fields, string>>
 
-const empty: Fields = { name: '', email: '', topic: '', message: '' }
+const empty: Fields = { name: '', email: '', topic: '', budget: '', message: '' }
+
+export const budgetOptions = [
+  { value: 'fino-500', label: 'Fino a 500 €' },
+  { value: '500-1000', label: '500–1.000 €' },
+  { value: '1000-2500', label: '1.000–2.500 €' },
+  { value: 'oltre-2500', label: 'Oltre 2.500 €' },
+  { value: 'da-definire', label: 'Da definire insieme' },
+] as const
 
 const validate = (values: Fields): Errors => {
   const errors: Errors = {}
@@ -94,9 +103,10 @@ export function Contact({ preset }: ContactProps) {
       const response = await fetch(site.contactEndpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ ...values, source: 'crmlab.it', sentAt: new Date().toISOString() }),
+        body: JSON.stringify({ ...values, source: 'www.crm-lab.it', sentAt: new Date().toISOString() }),
       })
       if (!response.ok) throw new Error(`HTTP ${response.status}`)
+      trackEvent('contact_form_submit', { topic: values.topic || 'da-chiarire' })
       setStatus('sent')
       setValues(empty)
       setTouched({})
@@ -110,11 +120,12 @@ export function Contact({ preset }: ContactProps) {
       <div className="board contact__grid">
         <div className="contact__intro">
           <h2 className="contact__title" id="contatti-title">
-            Raccontami cosa ti serve
+            Hai un progetto in mente? Costruiamolo insieme.
           </h2>
           <p className="t-lead contact__lede">
-            Raccontami cosa vuoi realizzare. Ti rispondo per chiarire le esigenze e, se il progetto
-            è adatto, preparare una proposta con attività, tempi e costi.
+            Raccontami cosa vuoi realizzare oppure scrivimi su WhatsApp o via email. Ti rispondo
+            direttamente per chiarire le esigenze e, se il progetto è adatto, preparare una proposta
+            con attività, tempi e costi.
           </p>
 
           <ul className="contact__points">
@@ -215,6 +226,7 @@ export function Contact({ preset }: ContactProps) {
                     {service.title}
                   </option>
                 ))}
+                <option value="area:manutenzione">Manutenzione e assistenza</option>
               </optgroup>
               <optgroup label="Voci del listino">
                 {pricing.map((item) => (
@@ -227,7 +239,24 @@ export function Contact({ preset }: ContactProps) {
           </div>
 
           <div className="form__row">
-            <label htmlFor={field('message')}>Il tuo progetto</label>
+            <label htmlFor={field('budget')}>
+              Budget indicativo <span className="form__optional">(facoltativo)</span>
+            </label>
+            <select
+              id={field('budget')}
+              name="budget"
+              value={values.budget}
+              onChange={(e) => update('budget', e.target.value)}
+            >
+              <option value="">Preferisco non indicarlo</option>
+              {budgetOptions.map((option) => (
+                <option key={option.value} value={option.value}>{option.label}</option>
+              ))}
+            </select>
+          </div>
+
+          <div className="form__row">
+            <label htmlFor={field('message')}>Descrizione del progetto</label>
             <textarea
               id={field('message')}
               name="message"

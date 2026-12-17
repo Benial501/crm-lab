@@ -373,3 +373,13 @@
   .flow-status__complete { display: inline; }
   .flow-result { opacity: 1; border-color: var(--hairline-strong); }
 }
+
+/* Restyling: animazioni funzionali e finite, niente rotazione automatica. */
+.automation__more{margin-top:1.2rem}
+.automation-flow[data-active="true"] .flow-link__pulse,
+.automation-flow[data-active="true"] .flow-core,
+.automation-flow[data-active="true"] .flow-result,
+.automation-flow[data-active="true"] .flow-core__status i,
+.automation-flow[data-active="true"] .flow-status__analysis,
+.automation-flow[data-active="true"] .flow-status__complete{animation-iteration-count:1;animation-fill-mode:forwards}
+.integration-map__lines path.is-selected{animation:none}

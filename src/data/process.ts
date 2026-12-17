@@ -21,7 +21,7 @@ export const processSteps: ProcessStep[] = [
   },
   {
     n: '02',
-    title: 'Proposta e progettazione',
+    title: 'Progettazione',
     body: 'Definisco la struttura prima della grafica: schermate, funzioni e ordine. Poi scelgo tipografia, colore e componenti.',
     output: 'Mappa delle schermate, struttura dei contenuti e interfaccia approvata.',
     artefact: 'wireframe',
@@ -35,14 +35,14 @@ export const processSteps: ProcessStep[] = [
   },
   {
     n: '04',
-    title: 'Verifica',
+    title: 'Verifica e ottimizzazione',
     body: 'Provo con te i casi reali, su desktop e telefono. Misuro velocità, accessibilità da tastiera, contrasto e comportamento con i dati veri.',
     output: 'Elenco delle verifiche con esito, correzioni fatte e misure prima e dopo.',
     artefact: 'checks',
   },
   {
     n: '05',
-    title: 'Consegna e supporto',
+    title: 'Consegna e assistenza',
     body: 'Pubblico il progetto, trasferisco accessi e documentazione e resto disponibile per modifiche concordate. Il progetto resta intestato a te.',
     output: 'Sito in linea, accessi trasferiti, documentazione e canale di supporto.',
     artefact: 'deploy',

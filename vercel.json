@@ -1,17 +1,1 @@
-{
-  "rewrites": [{ "source": "/((?!api/).*)", "destination": "/index.html" }],
-  "headers": [
-    {
-      "source": "/assets/(.*)",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
-    },
-    {
-      "source": "/font/(.*)",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
-    },
-    {
-      "source": "/img/(.*)",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
-    }
-  ]
-}
+{"headers":[{"headers":[{"key":"X-Content-Type-Options","value":"nosniff"},{"key":"Referrer-Policy","value":"strict-origin-when-cross-origin"},{"key":"Permissions-Policy","value":"camera=(), microphone=(), geolocation=()"}],"source":"/(.*)"},{"headers":[{"key":"Cache-Control","value":"public, max-age=31536000, immutable"}],"source":"/assets/(.*)"},{"headers":[{"key":"Cache-Control","value":"public, max-age=31536000, immutable"}],"source":"/font/(.*)"},{"headers":[{"key":"Cache-Control","value":"public, max-age=31536000, immutable"}],"source":"/img/(.*)"},{"headers":[{"key":"Cache-Control","value":"public, max-age=31536000, immutable"}],"source":"/video/(.*)"},{"headers":[{"key":"Cache-Control","value":"public, max-age=3600"}],"source":"/robots.txt"},{"headers":[{"key":"Cache-Control","value":"public, max-age=3600"}],"source":"/sitemap.xml"}],"redirects":[{"destination":"https://www.crm-lab.it/:path*","has":[{"type":"host","value":"crm-lab.it"}],"permanent":true,"source":"/:path*"}],"rewrites":[{"destination":"/index.html","source":"/((?!api/).*)"}]}

@@ -19,15 +19,17 @@ export function Home() {
   const [preset, setPreset] = useState<{ id: string; token: number } | null>(null)
 
   useMeta({
-    title: 'CRM LAB — Sviluppo di siti web, e-commerce e sistemi digitali',
+    title: 'Siti web, e-commerce e automazioni AI a Firenze | CRM LAB',
     description:
-      'Studio di sviluppo digitale indipendente: siti web, e-commerce, automazioni AI e gestionali su misura. Quattro concept dimostrativi navigabili.',
+      'CRM LAB è lo studio digitale di Christian Maiolo: siti web, e-commerce, automazioni AI e sistemi su misura per attività tra Firenze, Signa, Lastra a Signa, Prato ed Empoli.',
     canonical: 'https://www.crm-lab.it/',
   })
 
   // Ancora richiesta da un'altra pagina: la applichiamo dopo il primo render.
   useEffect(() => {
-    const target = (location.state as { scrollTo?: string } | null)?.scrollTo
+    const state = location.state as { scrollTo?: string; presetTopic?: string } | null
+    if (state?.presetTopic) setPreset({ id: state.presetTopic, token: Date.now() })
+    const target = state?.scrollTo
     if (!target) return
     const el = document.getElementById(target)
     if (!el) return
@@ -50,11 +52,11 @@ export function Home() {
       <Hero />
       <Services onAsk={askAbout} />
       <Projects />
-      <Pricing onSelect={askAbout} />
       <Process />
+      <Studio />
+      <Pricing onSelect={askAbout} />
       <AutomationSection />
       <Faq />
-      <Studio />
       <Testimonials />
       <Contact preset={preset} />
     </>

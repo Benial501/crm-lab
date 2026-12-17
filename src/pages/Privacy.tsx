@@ -36,8 +36,8 @@ export function Privacy() {
 
         <h1 className="legal__title">Informativa privacy</h1>
         <p className="t-lead legal__lede">
-          Questo sito raccoglie dati personali in un solo punto: il modulo con cui ci scrivi. Qui
-          trovi cosa raccogliamo, perché, per quanto tempo e come farteli cancellare.
+          Questo sito raccoglie dati personali in un solo punto: il modulo con cui mi scrivi. Qui
+          trovi cosa raccolgo, perché, per quanto tempo e come farteli cancellare.
         </p>
 
         {!canPublishPrivacy && (
@@ -73,9 +73,9 @@ export function Privacy() {
           <h2>Quali dati raccogliamo</h2>
           <p>
             Dal modulo di contatto: <strong>nome</strong>, <strong>indirizzo email</strong>,
-            l’eventuale <strong>argomento</strong> scelto dall’elenco e il{' '}
-            <strong>testo del messaggio</strong>. Non ci sono altri campi e non raccogliamo nulla
-            che tu non abbia scritto tu.
+            l’eventuale <strong>argomento</strong> scelto dall’elenco, l’eventuale{' '}
+            <strong>budget indicativo</strong> e il <strong>testo del messaggio</strong>. Non ci
+            sono altri campi e non raccolgo nulla che tu non abbia scritto tu.
           </p>
           <p>
             Dal server che ospita il sito: i normali registri tecnici di accesso (indirizzo IP,
@@ -97,7 +97,7 @@ export function Privacy() {
             sito funzionante e sicuro.
           </p>
           <p>
-            Non facciamo profilazione, non prendiamo decisioni automatizzate e non ti iscriviamo a
+            Non faccio profilazione, non prendo decisioni automatizzate e non ti iscrivo a
             nessuna newsletter.
           </p>
         </section>
@@ -114,8 +114,8 @@ export function Privacy() {
         <section className="legal__block">
           <h2>Chi può vederli</h2>
           <p>
-            Solo chi lavora alla risposta. Non vendiamo, non cediamo e non comunichiamo i dati a
-            terzi per finalità commerciali.
+            Solo io, Christian Maiolo, per rispondere alla richiesta. Non vendo, non cedo e non
+            comunico i dati a terzi per finalità commerciali.
           </p>
           {owner.hosting && (
             <p>
@@ -128,7 +128,7 @@ export function Privacy() {
             <p>
               I messaggi del modulo vengono recapitati via email tramite{' '}
               <strong>{owner.mailer}</strong>, responsabile del trattamento: il sito non li salva in
-              nessun database, li inoltra soltanto alla nostra casella di posta. Anche in questo
+              nessun database, li inoltra soltanto alla mia casella di posta. Anche in questo
               caso il trasferimento fuori dall’Unione europea avviene sulla base delle Clausole
               contrattuali standard e del Data Privacy Framework UE-USA.
             </p>
@@ -138,10 +138,21 @@ export function Privacy() {
         <section className="legal__block">
           <h2>Cookie e statistiche</h2>
           <p>
-            Questo sito <strong>non usa cookie di profilazione né strumenti di statistica</strong>:
+            Questo sito <strong>non usa cookie di profilazione né strumenti di statistica attivi</strong>:
             non c’è Google Analytics, non ci sono pixel di tracciamento e nulla viene salvato nel
-            tuo browser per riconoscerti. Per questo non trovi un banner di consenso: non c’è nulla
-            da consentire.
+            tuo browser per riconoscerti. Il codice contiene solo una predisposizione tecnica agli
+            eventi di misura: resta inattiva finché non vengono configurati uno strumento e un
+            consenso esplicito. Se in futuro verranno attivati, questa informativa e il sistema di
+            consenso saranno aggiornati prima dell’attivazione.
+          </p>
+        </section>
+
+        <section className="legal__block">
+          <h2>Collegamenti esterni</h2>
+          <p>
+            Pulsanti e collegamenti verso WhatsApp, Instagram, TikTok o altri siti portano a
+            servizi di terzi: quando li apri, il trattamento dei dati segue le informative di quei
+            servizi. Il sito non invia loro il contenuto del modulo di contatto.
           </p>
         </section>
 
@@ -158,7 +169,7 @@ export function Privacy() {
               <a href={`mailto:${owner.email}`} className="link">
                 {owner.email}
               </a>
-              : rispondiamo entro trenta giorni.
+              : rispondo entro trenta giorni.
             </p>
           ) : (
             <p>
@@ -172,7 +183,7 @@ export function Privacy() {
           <h2>Modifiche</h2>
           <p>
             Se cambia il modo in cui il sito tratta i dati, questa pagina viene aggiornata prima
-            che la modifica entri in vigore.
+            che la modifica entri in vigore. Ultimo aggiornamento: 17 dicembre 2026.
           </p>
         </section>
 
