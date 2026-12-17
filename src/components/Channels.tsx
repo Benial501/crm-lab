@@ -1,5 +1,6 @@
 import { Icon } from './Icon'
 import { channelDisplay, channelHref, channels, configuredChannels, type Channel } from '../data/site'
+import { trackEvent } from '../lib/analytics'
 import './Channels.css'
 
 const icons = {
@@ -87,6 +88,10 @@ function ChannelItem({
       className="channel"
       href={href}
       {...(external ? { target: '_blank', rel: 'noreferrer noopener' } : {})}
+      onClick={() => {
+        if (channel.id === 'whatsapp') trackEvent('whatsapp_click', { placement: 'channels' })
+        if (channel.id === 'email') trackEvent('email_click', { placement: 'channels' })
+      }}
     >
       {content}
     </a>

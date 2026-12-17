@@ -330,3 +330,26 @@
     min-height: 5rem;
   }
 }
+
+/* Restyling: fasi tutte visibili in griglia, senza carosello. */
+.process__list{gap:1rem;border-top:0}
+@media(min-width:980px){.process__list{grid-template-columns:repeat(2,minmax(0,1fr))}.process__list .phase:last-child{grid-column:1/-1}}
+.phase{padding:clamp(1.35rem,2.6vw,2rem);border:1px solid var(--hairline);border-radius:calc(var(--radius) + 4px);background:var(--surface);align-items:start}
+@media(min-width:900px){.phase{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:1280px){.process__list .phase:last-child{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.phase__art{min-width:0}
+
+/* ---------- Metodo in fila orizzontale (telefono e desktop) ----------
+   Le cinque fasi si scorrono di lato, in ordine, come le pagine di
+   un percorso: numero, testo, cosa ricevi e frammento di lavoro. */
+.process__list.rail > .phase {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  align-items: stretch;
+}
+.process__list.rail .phase__art { margin-top: auto; }
+@media (min-width: 860px) {
+  .process__list.rail > .phase { flex-basis: min(68%, 40rem); }
+  .process__list.rail .phase:last-child { grid-template-columns: minmax(0, 1fr); }
+}

@@ -1,11 +1,11 @@
-import { Rail } from '../components/Rail'
 import { Reveal } from '../components/Reveal'
+import { Rail } from '../components/Rail'
 import { processSteps, type ProcessStep } from '../data/process'
 import './Process.css'
 
 /**
  * Frammenti d'interfaccia veri, uno per fase.
- * Non sono decorazioni: sono la forma degli strumenti che usiamo
+ * Non sono decorazioni: sono la forma degli strumenti che uso
  * davvero in quella fase — le note dell'analisi, lo schema delle
  * schermate, la tabella degli stati, le verifiche, la pubblicazione.
  */
@@ -124,7 +124,7 @@ function Artefact({ kind }: { kind: ProcessStep['artefact'] }) {
           <li>Tenuta del layout sui formati concordati, telefono compreso</li>
         </ul>
         <p className="art__note">
-          È la lista delle voci che controlliamo. Gli esiti si riferiscono al singolo progetto e si
+          È la lista delle voci che controllo. Gli esiti si riferiscono al singolo progetto e si
           consegnano con le misure fatte su quel progetto.
         </p>
       </div>
@@ -166,16 +166,18 @@ export function Process() {
     <section className="band process" id="metodo" aria-labelledby="metodo-title">
       <div className="board">
         <div className="band-head">
-          <h2 className="band-head__title" id="metodo-title">
-            Come si sviluppa un progetto
-          </h2>
+          <div>
+            <p className="eyebrow">Metodo</p>
+            <h2 className="band-head__title" id="metodo-title">Cinque fasi, un referente diretto</h2>
+          </div>
           <p className="band-head__body">
             Cinque fasi, sempre nello stesso ordine, ognuna con un esempio dello strumento di lavoro.
             Tempi e durata li concordiamo nella proposta, prima di iniziare.
           </p>
         </div>
 
-        <Rail as="ol" className="process__list" label="Le cinque fasi" desktop>
+        <p className="rail-hint" aria-hidden="true">Scorri di lato <span>→</span></p>
+        <Rail as="ol" desktop className="process__list" label="Metodo in cinque fasi">
           {processSteps.map((step, i) => (
             <Reveal as="li" key={step.n} delay={i * 60} className="phase">
               <div className="phase__say">
@@ -183,7 +185,7 @@ export function Process() {
                 <h3 className="phase__title">{step.title}</h3>
                 <p className="phase__body">{step.body}</p>
                 <p className="phase__output">
-                  <span>Cosa resta a te</span>
+                  <span>Cosa ricevi</span>
                   {step.output}
                 </p>
               </div>

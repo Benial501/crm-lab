@@ -189,3 +189,10 @@
 .menu__cta {
   width: 100%;
 }
+
+.menu__services { padding-top: 1rem; border-top: 1px solid var(--hairline); }
+.menu__services > p { color: var(--accent-bright); font-size: var(--step-small); font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
+.menu__services ul { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .25rem 1rem; margin-top: .8rem; }
+.menu__services a { display:flex; min-height:48px; align-items:center; color:var(--on-dark-soft); }
+.menu__services a:hover,.menu__services a:focus-visible{color:var(--on-dark)}
+@media (max-width:520px){.menu__services ul{grid-template-columns:1fr}}

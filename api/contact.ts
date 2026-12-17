@@ -19,7 +19,7 @@
                       es. "CRM LAB <modulo@crm-lab.it>"
    --------------------------------------------------------------- */
 
-type Payload = { name?: unknown; email?: unknown; topic?: unknown; message?: unknown; website?: unknown }
+type Payload = { name?: unknown; email?: unknown; topic?: unknown; budget?: unknown; message?: unknown; website?: unknown }
 
 const json = (status: number, body: Record<string, unknown>) =>
   new Response(JSON.stringify(body), {
@@ -39,11 +39,21 @@ export async function POST(request: Request): Promise<Response> {
     return json(503, { error: 'Servizio di invio non configurato.' })
   }
 
-  // Solo richieste dal sito stesso.
+  // Solo richieste dal sito stesso e con JSON di dimensioni ragionevoli.
   const origin = request.headers.get('origin')
-  if (origin && new URL(origin).host !== new URL(request.url).host) {
+  try {
+    if (origin && new URL(origin).host !== new URL(request.url).host) {
+      return json(403, { error: 'Origine non consentita.' })
+    }
+  } catch {
     return json(403, { error: 'Origine non consentita.' })
   }
+  const contentType = request.headers.get('content-type') || ''
+  if (!contentType.toLowerCase().includes('application/json')) {
+    return json(415, { error: 'Formato non supportato.' })
+  }
+  const contentLength = Number(request.headers.get('content-length') || 0)
+  if (contentLength > 20000) return json(413, { error: 'Richiesta troppo grande.' })
 
   let body: Payload
   try {
@@ -58,9 +68,17 @@ export async function POST(request: Request): Promise<Response> {
   const name = text(body.name, 120)
   const email = text(body.email, 200)
   const topic = text(body.topic, 120)
+  const budget = text(body.budget, 40)
   const message = text(body.message, 5000)
 
-  if (name.length < 2 || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) || message.length < 20) {
+  const allowedBudgets = new Set(['', 'fino-500', '500-1000', '1000-2500', 'oltre-2500', 'da-definire'])
+  if (
+    name.length < 2 ||
+    !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) ||
+    message.length < 20 ||
+    !allowedBudgets.has(budget) ||
+    /[\r\n]/.test(name)
+  ) {
     return json(422, { error: 'Campi mancanti o non validi.' })
   }
 
@@ -68,6 +86,7 @@ export async function POST(request: Request): Promise<Response> {
     ['Nome', name],
     ['Email', email],
     ['Argomento', topic || 'Da chiarire insieme'],
+    ['Budget indicativo', budget || 'Non indicato'],
   ]
 
   const response = await fetch('https://api.resend.com/emails', {

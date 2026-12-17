@@ -1,4 +1,5 @@
 import { Reveal } from '../components/Reveal'
+import { Rail } from '../components/Rail'
 import { testimonials } from '../data/testimonials'
 import './Testimonials.css'
 
@@ -19,7 +20,8 @@ export function Testimonials() {
             Dicono di noi
           </h2>
         </div>
-        <ul className="principles__list">
+        <p className="rail-hint" aria-hidden="true">Scorri di lato <span>→</span></p>
+        <Rail as="ul" desktop className="principles__list" label="Testimonianze">
           {testimonials.map((t, i) => (
             <Reveal as="li" key={t.author} delay={i * 80} className="principle">
               <blockquote className="principle__body">“{t.quote}”</blockquote>
@@ -27,7 +29,7 @@ export function Testimonials() {
               <p className="principle__role">{t.role}</p>
             </Reveal>
           ))}
-        </ul>
+        </Rail>
       </div>
     </section>
   )

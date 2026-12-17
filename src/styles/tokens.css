@@ -46,9 +46,10 @@
   /* ---------- Griglia ---------- */
   --gutter: clamp(1.25rem, 0.8rem + 2.4vw, 3.5rem);  /* margini esterni, uguali */
   --pad: clamp(1.25rem, 1.4vw, 1.75rem);             /* respiro dentro la tessera */
-  --radius: 4px;                                     /* un solo raggio su tutto */
+  --radius: 10px;                                     /* un solo raggio su tutto */
   --band: clamp(4.5rem, 3rem + 5vw, 8rem);           /* aria fra due bande */
   --max-width: 1360px;
+  --shadow-card: 0 24px 70px rgba(0, 0, 0, 0.28);
   --header-h: 72px;
 
   /* ---------- Movimento ---------- */

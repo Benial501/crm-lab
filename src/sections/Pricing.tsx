@@ -1,6 +1,6 @@
 import { Icon } from '../components/Icon'
-import { Rail } from '../components/Rail'
 import { Reveal } from '../components/Reveal'
+import { Rail } from '../components/Rail'
 import { currency, pricingNote, priceGroups } from '../data/pricing'
 import './Pricing.css'
 
@@ -40,27 +40,22 @@ export function Pricing({ onSelect }: PricingProps) {
     <section className="band on-light pricing" id="prezzi" aria-labelledby="prezzi-title">
       <div className="board">
         <div className="band-head">
-          <h2 className="band-head__title" id="prezzi-title">
-            Prezzi
-          </h2>
+          <div>
+            <p className="eyebrow">Prezzi trasparenti</p>
+            <h2 className="band-head__title" id="prezzi-title">Quanto costa iniziare</h2>
+          </div>
           <p className="band-head__body">
-            Prezzi di partenza, con quello che comprendono e quello che no. Dove il perimetro cambia
-            troppo indico «su preventivo» invece di inventare una cifra.
+            Tutti i pacchetti in una fila ordinata, da scorrere di lato: prezzi di partenza, con
+            quello che comprendono e quello che no. Dove il perimetro cambia troppo indico «su
+            preventivo» invece di inventare una cifra.
           </p>
         </div>
 
-        {priceGroups.map((group) => (
-          <section className="family" key={group.id} aria-labelledby={`listino-${group.id}`}>
-            <div className="family__head">
-              <h3 className="family__title" id={`listino-${group.id}`}>
-                {group.title}
-              </h3>
-              <p className="family__body">{group.body}</p>
-            </div>
-
-            <Rail as="ul" className="family__grid" label={group.title}>
-              {group.items.map((item, i) => (
+        <p className="rail-hint" aria-hidden="true">Scorri di lato <span>→</span></p>
+        <Rail as="ul" desktop className="pricing__rail" label="Pacchetti e prezzi">
+          {priceGroups.flatMap((group) => group.items.map((item) => ({ group, item }))).map(({ group, item }, i) => (
                 <Reveal as="li" key={item.id} delay={i * 60} className="plan">
+                  <p className="plan__family">{group.title}</p>
                   <h4 className="plan__title">{item.title}</h4>
                   <p className="plan__price">
                     <span
@@ -77,6 +72,7 @@ export function Pricing({ onSelect }: PricingProps) {
                     </span>
                   </p>
                   <p className="plan__desc">{item.description}</p>
+                  <p className="plan__audience"><strong>Per chi:</strong> {item.audience}</p>
 
                   <div className="plan__sets">
                     <PlanList title="Include" items={item.includes.slice(0, SHOWN)} tone="in" />
@@ -103,13 +99,20 @@ export function Pricing({ onSelect }: PricingProps) {
                     <Icon name="arrow" size={16} className="btn__arrow" />
                   </button>
                 </Reveal>
-              ))}
-            </Rail>
-          </section>
-        ))}
+          ))}
+        </Rail>
 
         {/* Le condizioni comuni chiudono il listino: chi cerca il prezzo
             lo trova subito, chi vuole i dettagli li legge qui. */}
+        <div className="pricing__extras">
+          <div>
+            <h3>Extra su preventivo separato</h3>
+            <p>Manutenzione, assistenza continuativa, SEO contenutistica, integrazioni aggiuntive, nuove sezioni e funzionalità non comprese vengono quotate prima di procedere.</p>
+          </div>
+          <button type="button" className="btn btn--ghost" onClick={() => onSelect('area:manutenzione')}>
+            Valuta manutenzione e assistenza<Icon name="arrow" size={15} className="btn__arrow" />
+          </button>
+        </div>
         <p className="pricing__note">{pricingNote}</p>
       </div>
     </section>

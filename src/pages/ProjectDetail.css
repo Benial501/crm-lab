@@ -357,3 +357,6 @@
     }
   }
 }
+.case__service-link{margin-top:1.2rem;color:var(--on-dark-soft)}
+.case__cta-sub{margin-top:.6rem;color:var(--on-dark-soft);max-width:58ch}
+.case__cta-actions{display:flex;flex-wrap:wrap;gap:.8rem}

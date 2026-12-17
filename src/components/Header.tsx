@@ -3,7 +3,8 @@ import { Link, useLocation } from 'react-router-dom'
 import { Icon } from './Icon'
 import { Logo } from './Logo'
 import { Channels } from './Channels'
-import { navigation } from '../data/site'
+import { navigation, serviceLinks } from '../data/site'
+import { trackEvent } from '../lib/analytics'
 import { useSectionLink } from '../hooks/useSectionLink'
 import './Header.css'
 
@@ -111,7 +112,7 @@ export function Header() {
                   <a
                     href={item.href}
                     onClick={handleNav(item.href)}
-                    aria-current={activeId === id ? 'true' : undefined}
+                    aria-current={activeId === id || (id === 'servizi' && pathname.startsWith('/servizi/')) || (id === 'progetti' && pathname.startsWith('/progetti/')) ? 'true' : undefined}
                   >
                     {item.label}
                   </a>
@@ -121,8 +122,15 @@ export function Header() {
           </ul>
         </nav>
 
-        <a href="/#contatti" className="btn header__cta" onClick={handleNav('/#contatti')}>
-          Contattami
+        <a
+          href="/#contatti"
+          className="btn header__cta"
+          onClick={(event) => {
+            trackEvent('quote_cta_click', { placement: 'header' })
+            handleNav('/#contatti')(event)
+          }}
+        >
+          Richiedi un preventivo
         </a>
 
         <button
@@ -160,9 +168,19 @@ export function Header() {
               </li>
             ))}
           </ul>
+          <div className="menu__services">
+            <p>Servizi</p>
+            <ul>
+              {serviceLinks.map((item) => (
+                <li key={item.href}>
+                  <Link to={item.href} onClick={() => setOpen(false)}>{item.label}</Link>
+                </li>
+              ))}
+            </ul>
+          </div>
           <div className="menu__foot">
             <a href="/#contatti" className="btn menu__cta" onClick={handleNav('/#contatti')}>
-              Raccontami il tuo progetto
+              Richiedi un preventivo
               <Icon name="arrow" size={16} className="btn__arrow" />
             </a>
             <Channels className="menu__channels" configuredOnly />

@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import { Icon } from './Icon'
 import { Channels } from './Channels'
-import { configuredChannels, legal, navigation, site } from '../data/site'
+import { areaServed, configuredChannels, founder, legal, navigation, serviceLinks, site } from '../data/site'
 import { useSectionLink } from '../hooks/useSectionLink'
 import './Footer.css'
 
@@ -36,10 +36,11 @@ export function Footer() {
             />
           </Link>
           <p className="footer__desc">
-            Siti web e strumenti digitali su misura per attività e professionisti.
+            Studio digitale indipendente di Christian Maiolo. Soluzioni digitali progettate intorno al tuo business.
           </p>
-          <a href="/#contatti" className="link footer__link" onClick={goToSection('/#contatti')}>
-            Contatti
+          <p className="footer__area">Attività seguite anche nell’area di {areaServed.join(', ')}.</p>
+          <a href={founder.personalSite} className="link footer__link" target="_blank" rel="noopener noreferrer">
+            Christian Maiolo
             <Icon name="arrow" size={14} />
           </a>
         </div>
@@ -54,6 +55,15 @@ export function Footer() {
                   {item.label}
                 </a>
               </li>
+            ))}
+          </ul>
+        </nav>
+
+        <nav className="footer__group" aria-label="Servizi nel piè di pagina">
+          <h2 className="footer__heading">Servizi</h2>
+          <ul className="footer__list">
+            {serviceLinks.map((item) => (
+              <li key={item.href}><Link to={item.href}>{item.label}</Link></li>
             ))}
           </ul>
         </nav>
@@ -79,7 +89,7 @@ export function Footer() {
       </div>
 
       <div className="board footer__bottom">
-        <p>© {year} CRM LAB</p>
+        <p>© {year} CRM LAB — Christian Maiolo</p>
         {(legal.privacy || legal.cookiePolicy || legal.cookiePrefs) && (
           <ul className="footer__legal">
             {legal.privacy && (

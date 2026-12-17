@@ -73,6 +73,9 @@ export type Project = {
   toUse: string[]
   /** Il video di presentazione, dove c'è: prende il posto dell'immagine di copertina. */
   video?: Video
+  /** Servizio CRM LAB collegato, per navigazione interna descrittiva. */
+  serviceHref: string
+  serviceLabel: string
   /** Le schermate della demo, nell'ordine in cui compaiono. */
   shots: Shot[]
 }
@@ -119,6 +122,8 @@ export const projects: Project[] = [
         'Logo WALLT bianco e turchese su sfondo scuro.',
       duration: '3:54',
     },
+    serviceHref: '/servizi/sistemi-su-misura/',
+    serviceLabel: 'Sistemi digitali su misura',
     shots: [
       {
         base: '/img/wallt-dashboard',
@@ -210,6 +215,8 @@ export const projects: Project[] = [
         'Un telefono con la schermata d’ordine del locale, accanto a una pizza nel cartone e alla comanda stampata.',
       duration: '4:58',
     },
+    serviceHref: '/servizi/sistemi-su-misura/',
+    serviceLabel: 'Sistemi digitali su misura',
     shots: [
       {
         base: '/img/asporto-cliente',
@@ -297,6 +304,8 @@ export const projects: Project[] = [
         'Uno smartphone con la homepage di Linea Outdoor su un piano di ardesia, accanto a un profilo in alluminio, un metro, lo schizzo di un terrazzo da 4 × 3 m e i campioni di tessuto; a sinistra la scritta «preventivi outdoor».',
       duration: '1:30',
     },
+    serviceHref: '/servizi/siti-web/',
+    serviceLabel: 'Siti web professionali',
     shots: [
       {
         base: '/img/linea-outdoor-home',
@@ -390,6 +399,8 @@ export const projects: Project[] = [
         'Uno smartphone con la homepage di Casale Aurora su un tavolo di legno in terrazza, accanto a cappuccino, cornetto, crostata, miele e alla chiave della camera «Ulivo»; a sinistra la scritta «prenotazioni agriturismi».',
       duration: '1:30',
     },
+    serviceHref: '/servizi/siti-web/',
+    serviceLabel: 'Siti web professionali',
     shots: [
       {
         base: '/img/casale-aurora-home',
@@ -488,6 +499,8 @@ export const projects: Project[] = [
         'Due portatili su fondo scuro: sul primo il pannello del negozio, «Il negozio, oggi», sul secondo la scheda della giacca in velluto a coste con il metro delle taglie; a sinistra il logo CRM LAB, la scritta «ATELIER» e «Negozio online. Gestionale su misura.».',
       duration: '4:34',
     },
+    serviceHref: '/servizi/e-commerce/',
+    serviceLabel: 'E-commerce',
     shots: [
       {
         base: '/img/atelier-home',

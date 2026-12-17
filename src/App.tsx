@@ -1,11 +1,13 @@
-import { useEffect } from 'react'
+import { Suspense, lazy, useEffect } from 'react'
 import { Outlet, Route, Routes, useLocation } from 'react-router-dom'
 import { Header } from './components/Header'
 import { Footer } from './components/Footer'
 import { Home } from './pages/Home'
-import { ProjectDetail } from './pages/ProjectDetail'
-import { Privacy } from './pages/Privacy'
-import { NotFound } from './pages/NotFound'
+const ProjectDetail = lazy(() => import('./pages/ProjectDetail').then((m) => ({ default: m.ProjectDetail })))
+const Privacy = lazy(() => import('./pages/Privacy').then((m) => ({ default: m.Privacy })))
+const NotFound = lazy(() => import('./pages/NotFound').then((m) => ({ default: m.NotFound })))
+const ServicePage = lazy(() => import('./pages/ServicePage').then((m) => ({ default: m.ServicePage })))
+import { WhatsAppFloat } from './components/WhatsAppFloat'
 
 /** Al cambio pagina si riparte dall'alto, salvo quando si punta a una sezione. */
 function ScrollToTop() {
@@ -28,9 +30,12 @@ function SiteLayout() {
       </a>
       <Header />
       <main id="main">
-        <Outlet />
+        <Suspense fallback={<div className="board" role="status" aria-live="polite" style={{ paddingBlock: '8rem' }}>Caricamento…</div>}>
+          <Outlet />
+        </Suspense>
       </main>
       <Footer />
+      <WhatsAppFloat />
     </>
   )
 }
@@ -42,6 +47,7 @@ export default function App() {
       <Routes>
         <Route element={<SiteLayout />}>
           <Route path="/" element={<Home />} />
+          <Route path="/servizi/:slug" element={<ServicePage />} />
           <Route path="/progetti/:slug" element={<ProjectDetail />} />
           <Route path="/privacy" element={<Privacy />} />
           <Route path="*" element={<NotFound />} />

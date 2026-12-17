@@ -1,4 +1,4 @@
-import { Link, Navigate, useParams } from 'react-router-dom'
+import { Link, Navigate, useNavigate, useParams } from 'react-router-dom'
 import { Icon } from '../components/Icon'
 import { Picture } from '../components/Picture'
 import { Reveal } from '../components/Reveal'
@@ -12,6 +12,7 @@ export function ProjectDetail() {
   const { slug } = useParams()
   const project = getProject(slug)
   const goToSection = useSectionLink()
+  const navigate = useNavigate()
 
   useMeta({
     title: project
@@ -19,6 +20,29 @@ export function ProjectDetail() {
       : 'Progetto non trovato — CRM LAB',
     description: project?.blurb ?? 'Il progetto cercato non esiste.',
     canonical: project ? `https://www.crm-lab.it/progetti/${project.slug}` : undefined,
+    robots: project ? 'index,follow' : 'noindex,follow',
+    jsonLd: project
+      ? [
+          {
+            '@context': 'https://schema.org',
+            '@type': project.kind === 'prodotto' ? 'SoftwareApplication' : 'CreativeWork',
+            name: project.brand,
+            description: project.blurb,
+            url: `https://www.crm-lab.it/progetti/${project.slug}`,
+            creator: { '@type': 'Organization', name: 'CRM LAB', url: 'https://www.crm-lab.it/' },
+            ...(project.kind === 'prodotto' ? { applicationCategory: 'FinanceApplication', operatingSystem: 'Web' } : {}),
+          },
+          {
+            '@context': 'https://schema.org',
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.crm-lab.it/' },
+              { '@type': 'ListItem', position: 2, name: 'Progetti', item: 'https://www.crm-lab.it/#progetti' },
+              { '@type': 'ListItem', position: 3, name: project.brand, item: `https://www.crm-lab.it/progetti/${project.slug}` },
+            ],
+          },
+        ]
+      : undefined,
   })
 
   if (!project) return <Navigate to="/404" replace />
@@ -50,14 +74,14 @@ export function ProjectDetail() {
         <div className="case__head">
           <div className="case__say">
             <h1 className="case__title">{project.title}</h1>
-            {project.kind === 'concept' && (
-              <p className="case__label">Concept dimostrativo</p>
-            )}
+            <p className="case__label">
+              {project.kind === 'concept' ? 'Concept dimostrativo, non commissionato' : 'Prodotto reale in uso'}
+            </p>
             <p className="t-lead case__intro">{project.blurb}</p>
             <p className="case__actions">
               {!project.action ? (
                 <a href="/#contatti" className="btn" onClick={goToSection('/#contatti')}>
-                  Richiedi un sito simile
+                  Richiedi una soluzione simile
                   <Icon name="arrow" size={16} className="btn__arrow" />
                 </a>
               ) : project.action.external ? (
@@ -76,6 +100,9 @@ export function ProjectDetail() {
                   <Icon name="arrow" size={16} className="btn__arrow" />
                 </Link>
               )}
+            </p>
+            <p className="case__service-link">
+              Servizio collegato: <Link className="link" to={project.serviceHref}>{project.serviceLabel}<Icon name="arrow" size={14} /></Link>
             </p>
           </div>
 
@@ -208,11 +235,21 @@ export function ProjectDetail() {
         </div>
 
         <div className="case__cta">
-          <p className="t-lead case__cta-text">Hai un progetto simile da realizzare?</p>
-          <a href="/#contatti" className="btn" onClick={goToSection('/#contatti')}>
-            Raccontami il tuo progetto
-            <Icon name="arrow" size={16} className="btn__arrow" />
-          </a>
+          <div>
+            <p className="t-lead case__cta-text">Vuoi una soluzione simile per la tua attività?</p>
+            <p className="case__cta-sub">Partiamo dal problema, non dalla copia del progetto: perimetro e costi vengono definiti nel preventivo.</p>
+          </div>
+          <div className="case__cta-actions">
+            <button
+              type="button"
+              className="btn"
+              onClick={() => navigate('/', { state: { scrollTo: 'contatti', presetTopic: project.slug === 'atelier' ? 'area:ecommerce' : project.slug === 'linea-outdoor' || project.slug === 'casale-aurora' ? 'area:siti-web' : 'area:sistemi-digitali' } })}
+            >
+              Richiedi un preventivo
+              <Icon name="arrow" size={16} className="btn__arrow" />
+            </button>
+            <Link className="btn btn--ghost" to={project.serviceHref}>Scopri {project.serviceLabel.toLowerCase()}</Link>
+          </div>
         </div>
 
         <section className="case__next" aria-labelledby="altri-progetti">
@@ -238,7 +275,7 @@ export function ProjectDetail() {
                     />
                     <span className="case__next-text">
                       <span className="case__next-title">{other.title}</span>
-                      <span className="case__next-kind t-small">{other.category}</span>
+                      <span className="case__next-kind t-small">{other.category} · {other.kind === 'concept' ? 'Concept dimostrativo' : 'Prodotto reale'}</span>
                     </span>
                     <Icon name="arrow" size={18} />
                   </Link>

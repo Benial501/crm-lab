@@ -201,3 +201,23 @@
     margin-left: 1rem;
   }
 }
+
+/* ---------- Hint e trascinamento ---------- */
+.rail-hint {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.4rem;
+  margin-bottom: 0.9rem;
+  font-size: var(--step-small);
+  color: var(--on-dark-soft);
+}
+.rail-hint span { color: var(--accent-bright); }
+.rail.rail { cursor: grab; }
+.rail.rail:active { cursor: grabbing; }
+.rail.rail:focus-visible {
+  outline: 2px solid var(--accent-bright);
+  outline-offset: 4px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .rail.rail { scroll-behavior: auto; }
+}

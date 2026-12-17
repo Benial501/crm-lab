@@ -1,5 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
+import { Link } from 'react-router-dom'
+import { Icon } from '../components/Icon'
 import { Reveal } from '../components/Reveal'
+import { Rail } from '../components/Rail'
 import './AutomationSection.css'
 
 const integrations = [
@@ -59,32 +62,9 @@ function AutomationFlow() {
 function IntegrationDiagram() {
   const ref = useRef<HTMLDivElement>(null)
   const [selected, setSelected] = useState('gmail')
-  const [paused, setPaused] = useState(false)
-  const [visible, setVisible] = useState(true)
-  const [inView, setInView] = useState(false)
-
-  useEffect(() => {
-    const node = ref.current
-    if (!node) return
-    const observer = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting), { threshold: 0.1 })
-    observer.observe(node)
-    return () => observer.disconnect()
-  }, [])
-
-  useEffect(() => {
-    const syncVisibility = () => setVisible(document.visibilityState === 'visible')
-    document.addEventListener('visibilitychange', syncVisibility)
-    return () => document.removeEventListener('visibilitychange', syncVisibility)
-  }, [])
-
-  useEffect(() => {
-    if (paused || !visible || !inView || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    const timer = window.setInterval(() => setSelected((current) => integrations[(integrations.findIndex((item) => item.id === current) + 1) % integrations.length].id), 3000)
-    return () => window.clearInterval(timer)
-  }, [paused, visible, inView])
 
   return (
-    <div ref={ref} className="integration-map" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} onFocusCapture={() => setPaused(true)} onBlurCapture={(event) => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setPaused(false) }}>
+    <div ref={ref} className="integration-map">
       <svg className="integration-map__lines" viewBox="0 0 520 260" aria-hidden="true">
         <path className={selected === 'gmail' ? 'is-selected' : ''} d="M105 45 208 104" />
         <path className={selected === 'sheets' ? 'is-selected' : ''} d="M415 45 312 104" />
@@ -92,7 +72,7 @@ function IntegrationDiagram() {
         <path className={selected === 'whatsapp' ? 'is-selected' : ''} d="M415 215 312 156" />
       </svg>
       {integrations.map((item, index) => (
-        <button key={item.id} type="button" className={`integration-node integration-node--${index} ${item.className} ${selected === item.id ? 'is-selected' : ''}`} aria-pressed={selected === item.id} onClick={() => { setSelected(item.id); setPaused(true); window.setTimeout(() => setPaused(false), 4500) }} onFocus={() => setSelected(item.id)}>
+        <button key={item.id} type="button" className={`integration-node integration-node--${index} ${item.className} ${selected === item.id ? 'is-selected' : ''}`} aria-pressed={selected === item.id} onClick={() => setSelected(item.id)} onFocus={() => setSelected(item.id)}>
           <span className="integration-node__mark" aria-hidden="true">{item.mark}</span><span>{item.label}</span>
         </button>
       ))}
@@ -106,11 +86,15 @@ export function AutomationSection() {
     <section className="band automation" id="automazioni" aria-labelledby="automation-title">
       <div className="board">
         <Reveal className="band-head automation__head">
-          <p className="automation__eyebrow">Automazioni intelligenti</p>
+          <p className="eyebrow">Automazioni AI</p>
           <h2 className="band-head__title" id="automation-title">Meno lavoro manuale. Più tempo per ciò che conta.</h2>
-          <p className="band-head__body">Progetto automazioni che collegano gli strumenti che usi, gestiscono le attività ripetitive e semplificano il lavoro quotidiano.</p>
+          <div>
+            <p className="band-head__body">Progetto automazioni che collegano gli strumenti che usi, gestiscono le attività ripetitive e semplificano il lavoro quotidiano, con controllo umano dove la decisione pesa.</p>
+            <Link className="link automation__more" to="/servizi/automazioni-ai/">Scopri le automazioni AI<Icon name="arrow" size={14} /></Link>
+          </div>
         </Reveal>
-        <div className="automation-grid">
+        <p className="rail-hint" aria-hidden="true">Scorri di lato <span>→</span></p>
+        <Rail desktop className="automation-grid" label="Esempi di automazioni">
           <Reveal className="automation-card automation-card--flow">
             <div className="automation-card__visual automation-card__visual--flow"><AutomationFlow /></div>
             <div className="automation-card__copy"><p className="automation-card__index">01 / Il flusso</p><h3>Dal lavoro ripetitivo a un processo automatico.</h3><p>Le informazioni arrivano dai tuoi strumenti, vengono elaborate secondo regole definite e si trasformano in azioni concrete. Meno passaggi manuali, meno attività da gestire.</p></div>
@@ -119,7 +103,7 @@ export function AutomationSection() {
             <div className="automation-card__visual"><IntegrationDiagram /></div>
             <div className="automation-card__copy"><p className="automation-card__index">02 / Le connessioni</p><h3>I tuoi strumenti, finalmente collegati.</h3><p>Collego applicazioni e servizi per eliminare passaggi manuali e far comunicare i tuoi sistemi. Gli esempi non indicano integrazioni già attive.</p></div>
           </Reveal>
-        </div>
+        </Rail>
       </div>
     </section>
   )

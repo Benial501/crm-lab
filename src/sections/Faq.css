@@ -67,3 +67,6 @@
   color: var(--on-dark-soft);
   max-width: 54ch;
 }
+.faq__q::-webkit-details-marker{display:none}
+.faq__item details[open] .faq__mark{transform:rotate(-90deg)}
+.faq__a{padding:.7rem 2rem .25rem 0;line-height:1.7}

@@ -8,6 +8,26 @@ export type FaqItem = { q: string; a: string }
 
 export const faq: FaqItem[] = [
   {
+    q: 'Quanto costa un sito web?',
+    a: 'Una landing page parte da 350 €, un sito aziendale da 700 € e un sito con contenuti aggiornabili da 1.100 €. Sono prezzi di partenza per la realizzazione: il preventivo conferma perimetro, revisioni, tempi e costi ricorrenti prima dell’avvio.',
+  },
+  {
+    q: 'Quanto tempo serve per realizzare un progetto?',
+    a: 'Dipende da perimetro, contenuti e riscontri. La stima viene scritta nel preventivo dopo l’analisi; non prometto date generiche prima di aver capito il lavoro.',
+  },
+  {
+    q: 'Dominio e hosting sono inclusi?',
+    a: 'No: dominio, hosting, licenze e servizi esterni sono indicati separatamente e, quando possibile, intestati direttamente a te. Nel preventivo trovi anche i costi ricorrenti previsti.',
+  },
+  {
+    q: 'Come funziona un’automazione AI?',
+    a: 'Partiamo da un compito ripetitivo concreto, mappiamo strumenti e passaggi e decidiamo cosa automatizzare. L’AI può leggere, classificare o preparare bozze; le azioni delicate restano sotto controllo umano. Un’automazione semplice parte da 250 €.',
+  },
+  {
+    q: 'È inclusa assistenza dopo la consegna?',
+    a: 'La consegna comprende materiale, accessi e istruzioni previsti dal preventivo. Manutenzione e assistenza continuativa si concordano a parte, con perimetro e durata chiari.',
+  },
+  {
     q: 'Che cosa comprende il prezzo?',
     a: 'Le attività elencate nella voce di listino scelta: pagine, impostazione grafica, adattamento a telefono e desktop, il canale di contatto concordato, i cicli di revisione previsti e la pubblicazione sull’ambiente concordato. Ogni voce dichiara anche che cosa resta fuori. Il preventivo conferma il perimetro prima dell’avvio.',
   },
@@ -25,7 +45,7 @@ export const faq: FaqItem[] = [
   },
   {
     q: 'Che cosa devo fornire?',
-    a: 'Testi e immagini dei contenuti, le informazioni sull’attività e i riferimenti di contatto da pubblicare. Se servono accessi a dominio, hosting o servizi già in uso, li chiediamo in fase di analisi. Dove non indicato diversamente, la scrittura estesa dei testi e la produzione fotografica non sono comprese.',
+    a: 'Testi e immagini dei contenuti, le informazioni sull’attività e i riferimenti di contatto da pubblicare. Se servono accessi a dominio, hosting o servizi già in uso, te li chiedo in fase di analisi. Dove non indicato diversamente, la scrittura estesa dei testi e la produzione fotografica non sono comprese.',
   },
   {
     q: 'Come vengono concordati i tempi?',
