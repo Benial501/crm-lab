@@ -14,3 +14,8 @@
 .studio__fact{padding-block:1.4rem;border-bottom:1px solid var(--hairline)}
 .studio__fact dt{font-size:var(--step-body);font-weight:550;letter-spacing:-.015em}
 .studio__fact dd{margin:.45rem 0 0;color:var(--on-dark-soft);max-width:56ch}
+/* Principi di lavoro in fila orizzontale dentro Chi sono
+   (la presentazione personale resta verticale). */
+.studio__facts.rail.rail{border-top:0}
+.studio__facts.rail.rail>*{padding:1.4rem;border-bottom:1px solid var(--hairline)}
+@media(min-width:860px){.studio__facts.rail.rail>*{flex-basis:min(86%,24rem)}}

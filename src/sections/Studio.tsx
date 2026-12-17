@@ -1,5 +1,6 @@
 import { Icon } from '../components/Icon'
 import { Reveal } from '../components/Reveal'
+import { Rail } from '../components/Rail'
 import { principles } from '../data/principles'
 import { areaServed, founder } from '../data/site'
 import './Studio.css'
@@ -43,14 +44,15 @@ export function Studio() {
 
         <div>
           <p className="eyebrow">Principi di lavoro</p>
-          <dl className="studio__facts">
+          <p className="rail-hint" aria-hidden="true">Scorri di lato <span>→</span></p>
+          <Rail as="dl" desktop className="studio__facts" label="Principi di lavoro">
             {principles.map((principle, i) => (
               <Reveal key={principle.title} delay={i * 70} className="studio__fact">
                 <dt>{principle.title}</dt>
                 <dd>{principle.body}</dd>
               </Reveal>
             ))}
-          </dl>
+          </Rail>
         </div>
       </div>
     </section>

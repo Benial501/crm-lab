@@ -17,3 +17,8 @@
 @media(min-width:900px){.services__maintenance{grid-template-columns:1.2fr .8fr;align-items:center}.services__maintenance .srv__actions{justify-content:flex-end;margin-top:0}}
 .services__maintenance h3{font-size:var(--step-lead)}
 .services__maintenance p:not(.eyebrow){margin-top:.7rem;color:var(--on-dark-soft);max-width:62ch}
+/* Servizi in fila orizzontale (desktop + telefono): ~2 card e mezza
+   in vista su desktop, la successiva sbuca a dire «scorri». */
+@media(min-width:860px){.services__rail.rail.rail>*{flex-basis:min(36%,26rem)}}
+.services__maintenance{display:flex;flex-direction:column;margin-top:0;background:linear-gradient(135deg,rgba(82,103,255,.16),var(--surface) 55%)}
+.services__maintenance .eyebrow{margin-bottom:1.2rem}

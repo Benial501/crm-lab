@@ -383,3 +383,8 @@
 .automation-flow[data-active="true"] .flow-status__analysis,
 .automation-flow[data-active="true"] .flow-status__complete{animation-iteration-count:1;animation-fill-mode:forwards}
 .integration-map__lines path.is-selected{animation:none}
+
+/* Esempi automazioni in fila orizzontale: una card quasi intera,
+   la successiva sbuca dal bordo. Il visual resta a filo card. */
+.automation-grid.rail.rail > * { padding: 0; display: flex; flex-direction: column; }
+.automation-grid.rail .automation-card__copy { flex: 1; }

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Icon } from '../components/Icon'
 import { Reveal } from '../components/Reveal'
+import { Rail } from '../components/Rail'
 import './AutomationSection.css'
 
 const integrations = [
@@ -92,7 +93,8 @@ export function AutomationSection() {
             <Link className="link automation__more" to="/servizi/automazioni-ai/">Scopri le automazioni AI<Icon name="arrow" size={14} /></Link>
           </div>
         </Reveal>
-        <div className="automation-grid">
+        <p className="rail-hint" aria-hidden="true">Scorri di lato <span>→</span></p>
+        <Rail desktop className="automation-grid" label="Esempi di automazioni">
           <Reveal className="automation-card automation-card--flow">
             <div className="automation-card__visual automation-card__visual--flow"><AutomationFlow /></div>
             <div className="automation-card__copy"><p className="automation-card__index">01 / Il flusso</p><h3>Dal lavoro ripetitivo a un processo automatico.</h3><p>Le informazioni arrivano dai tuoi strumenti, vengono elaborate secondo regole definite e si trasformano in azioni concrete. Meno passaggi manuali, meno attività da gestire.</p></div>
@@ -101,7 +103,7 @@ export function AutomationSection() {
             <div className="automation-card__visual"><IntegrationDiagram /></div>
             <div className="automation-card__copy"><p className="automation-card__index">02 / Le connessioni</p><h3>I tuoi strumenti, finalmente collegati.</h3><p>Collego applicazioni e servizi per eliminare passaggi manuali e far comunicare i tuoi sistemi. Gli esempi non indicano integrazioni già attive.</p></div>
           </Reveal>
-        </div>
+        </Rail>
       </div>
     </section>
   )
