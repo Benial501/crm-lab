@@ -112,6 +112,37 @@ export function Rail({ children, as: Tag = 'div', className = '', label, desktop
     })
   }, [])
 
+  // Trascinamento col mouse su desktop: il tocco e il trackpad
+  // scorrono già da soli, il mouse no. Oltre una piccola soglia il
+  // gesto diventa scorrimento e il click finale sulle schede (link
+  // compresi) viene annullato, così trascinare non apre niente.
+  const drag = useRef<{ x: number; left: number; moved: boolean } | null>(null)
+  const onPointerDown = (e: React.PointerEvent) => {
+    if (!isRail || e.pointerType !== 'mouse' || e.button !== 0) return
+    const el = ref.current
+    if (!el) return
+    drag.current = { x: e.clientX, left: el.scrollLeft, moved: false }
+  }
+  const onPointerMove = (e: React.PointerEvent) => {
+    const el = ref.current
+    if (!el || !drag.current) return
+    const dx = e.clientX - drag.current.x
+    if (!drag.current.moved && Math.abs(dx) < 6) return
+    drag.current.moved = true
+    el.scrollLeft = drag.current.left - dx
+  }
+  const endDrag = () => {
+    // Il click arriva subito dopo il pointerup: teniamo il flag un
+    // istante per poterlo intercettare, poi lo azzeriamo.
+    window.setTimeout(() => { drag.current = null }, 0)
+  }
+  const onClickCapture = (e: React.MouseEvent) => {
+    if (drag.current?.moved) {
+      e.preventDefault()
+      e.stopPropagation()
+    }
+  }
+
   const list = (
     <Tag
       ref={ref as React.Ref<HTMLElement>}
@@ -119,6 +150,12 @@ export function Rail({ children, as: Tag = 'div', className = '', label, desktop
       tabIndex={isRail ? 0 : undefined}
       role={isRail ? 'group' : undefined}
       aria-label={isRail ? `${label} — scorri di lato per vederle tutte` : undefined}
+      onPointerDown={onPointerDown}
+      onPointerMove={onPointerMove}
+      onPointerUp={endDrag}
+      onPointerLeave={endDrag}
+      onClickCapture={onClickCapture}
+      onDragStart={(e: React.DragEvent) => e.preventDefault()}
     >
       {children}
     </Tag>

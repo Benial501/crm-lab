@@ -3,6 +3,7 @@ import { Icon } from '../components/Icon'
 import { Picture } from '../components/Picture'
 import { VideoFigure } from '../components/VideoFigure'
 import { Reveal } from '../components/Reveal'
+import { Rail } from '../components/Rail'
 import { projects, type Project } from '../data/projects'
 import './Projects.css'
 
@@ -82,12 +83,11 @@ export function Projects() {
           </p>
         </div>
 
-        <ProjectCard project={featured} featured />
-
-        <h3 className="projects__subhead">Concept dimostrativi</h3>
-        <div className="projects__grid">
+        <p className="rail-hint" aria-hidden="true">Scorri di lato <span>→</span></p>
+        <Rail desktop className="projects__rail" label="Progetti">
+          <ProjectCard project={featured} featured />
           {concepts.map((project) => <ProjectCard key={project.slug} project={project} />)}
-        </div>
+        </Rail>
       </div>
     </section>
   )

@@ -1,4 +1,5 @@
 import { Reveal } from '../components/Reveal'
+import { Rail } from '../components/Rail'
 import { processSteps, type ProcessStep } from '../data/process'
 import './Process.css'
 
@@ -175,7 +176,8 @@ export function Process() {
           </p>
         </div>
 
-        <ol className="process__list">
+        <p className="rail-hint" aria-hidden="true">Scorri di lato <span>→</span></p>
+        <Rail as="ol" desktop className="process__list" label="Metodo in cinque fasi">
           {processSteps.map((step, i) => (
             <Reveal as="li" key={step.n} delay={i * 60} className="phase">
               <div className="phase__say">
@@ -192,7 +194,7 @@ export function Process() {
               </div>
             </Reveal>
           ))}
-        </ol>
+        </Rail>
       </div>
     </section>
   )

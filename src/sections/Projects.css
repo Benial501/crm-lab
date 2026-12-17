@@ -20,3 +20,21 @@
 .projects__grid .work{display:flex;flex-direction:column}
 .projects__grid .work__body{display:flex;flex:1;flex-direction:column}
 .projects__grid .work__actions{margin-top:auto;padding-top:1.6rem}
+
+/* ---------- Progetti in fila orizzontale (telefono e desktop) ----------
+   WALLT apre la fila ed è la scheda più grande; i concept seguono,
+   con la scheda successiva che sbuca dal bordo a dire «scorri». */
+.projects__rail.rail > .work {
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+.projects__rail .work__body { display: flex; flex: 1; flex-direction: column; }
+.projects__rail .work__actions { margin-top: auto; padding-top: 1.6rem; }
+@media (min-width: 860px) {
+  .projects__rail.rail > .work { flex-basis: min(76%, 50rem); }
+  .projects__rail.rail > .work--featured {
+    flex-basis: min(90%, 66rem);
+    display: grid;
+  }
+}
